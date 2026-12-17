@@ -1,0 +1,4 @@
+import os
+# Tests must be deterministic, free and offline -> always fake mode, whatever .env says.
+os.environ["LLM_MODEL"] = "fake"
+os.environ["JUDGE_MODEL"] = "fake"
