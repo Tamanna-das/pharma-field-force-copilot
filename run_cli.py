@@ -19,9 +19,13 @@ if "__interrupt__" in result:                                # graph paused at h
     print("\n=== REVIEWER VERDICTS ===")
     for v in payload["review"]["verdicts"]:
         mark = "OK " if v["verdict"] == "supported" else "XX "
-        print(f"{mark}[{v['verdict']}] {v['claim'][:90]}")
+        print(f"{mark}[{v['verdict']}] ({v.get('field', '')}) {v['claim'][:80]}")
         if v["verdict"] != "supported":
             print(f"      reason: {v['reason']}")
+    if payload.get("omitted"):
+        print("\n=== LEFT OUT OF THIS PLAN (tell the rep) ===")
+        for o in payload["omitted"]:
+            print(f"- '{o['request']}': {o['reason']}" + (f" [{o['citation']}]" if o.get("citation") else ""))
     print("\nReviewer approved:", payload["review"]["approved"])
     if not payload["review"]["approved"]:
         print("WARNING: you are overriding the reviewer. Only approve if you checked the flagged claims.")

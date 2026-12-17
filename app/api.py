@@ -29,10 +29,11 @@ def _shape(result: dict, thread_id: str) -> dict:
     if "__interrupt__" in result:                        # paused for human approval
         payload = result["__interrupt__"][0].value
         out.update(status="awaiting_approval", draft=payload["draft"], review=payload["review"],
-                   version=payload.get("version"),
+                   version=payload.get("version"), omitted=payload.get("omitted", []),
                    evidence=result.get("chunks", []))
     else:
-        out.update(status=result.get("status"), answer=result.get("answer"), draft=result.get("draft"),
+        out.update(status=result.get("status"), answer=result.get("answer"), draft=(result.get("best") or {}).get("draft") or result.get("draft"),
+                   omitted=result.get("omitted") or [],
                    review=result.get("review"), sql=result.get("sql"), rows=result.get("sql_rows"),
                    evidence=result.get("chunks", []))
     return out

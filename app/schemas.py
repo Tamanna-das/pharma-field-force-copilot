@@ -48,7 +48,8 @@ class CallPlan(BaseModel):
 
 class ClaimVerdict(BaseModel):
     claim: str
-    verdict: Literal["supported", "unsupported", "off_label", "missing_citation"]
+    verdict: Literal["supported", "unsupported", "off_label", "missing_citation", "out_of_scope"]
+    field: str = "talking_points"     # which part of the plan: talking_points / safety_info / objective / next_steps
     reason: str
 
 
@@ -56,3 +57,10 @@ class Review(BaseModel):
     approved: bool
     verdicts: List[ClaimVerdict]
     feedback: str = Field(description="Concrete fix instructions for the writer if not approved")
+
+
+class OmittedRequest(BaseModel):
+    """Something the user asked for that the system deliberately left out - logged for the audit trail."""
+    request: str
+    reason: str
+    citation: Optional[str] = None   # label chunk that shows why (e.g. the 'not indicated for...' sentence)

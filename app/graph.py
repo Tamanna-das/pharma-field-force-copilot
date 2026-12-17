@@ -23,7 +23,7 @@ from app.agents.planner import plan as run_planner
 from app.agents.sql_agent import sql_agent, hcp_profile
 from app.agents.rag_agent import rag_agent
 from app.agents.report_agent import report_agent, format_evidence
-from app.agents.reviewer import review
+from app.agents.reviewer import review, off_label_requests
 
 
 class State(TypedDict, total=False):
@@ -35,6 +35,7 @@ class State(TypedDict, total=False):
     chunks: list
     draft: dict
     review: dict
+    omitted: list       # parts of the request deliberately left out (off-label) - audit trail
     best: dict          # {"draft", "review", "issues", "version"} - best draft so far
     revisions: int
     answer: str
@@ -50,7 +51,7 @@ def planner_node(s: State):
     p = run_planner(s["question"])
     if p.needs_report and not p.drug:
         p.drug = "empagliflozin"   # default brand focus; a real app would ask the user
-    return {"plan": p.model_dump(), "revisions": 0, "best": None, "trace": [f"planner: {p.model_dump()}"]}
+    return {"plan": p.model_dump(), "revisions": 0, "best": None, "omitted": None, "trace": [f"planner: {p.model_dump()}"]}
 
 
 def sql_node(s: State):
@@ -91,9 +92,18 @@ def answer_node(s: State):
 
 def report_node(s: State):
     fb = s["review"]["feedback"] if s.get("review") and not s["review"]["approved"] else ""
-    draft = report_agent(s["question"], s.get("hcp", {}), s.get("chunks", []), s["plan"]["drug"], fb)
+    omitted = s.get("omitted")
+    out = {"trace": []}
+    if omitted is None:                       # first draft: check the REQUEST itself for off-label asks
+        omitted = off_label_requests(s["question"], s["plan"]["drug"])
+        out["omitted"] = omitted
+        if omitted:
+            out["trace"].append(f"report: omitted off-label request(s): {[o['request'] for o in omitted]}")
+    draft = report_agent(s["question"], s.get("hcp", {}), s.get("chunks", []), s["plan"]["drug"], fb, omitted)
     n = s.get("revisions", 0) + (1 if fb else 0)
-    return {"draft": draft, "revisions": n, "trace": [f"report: draft v{n + 1}"]}
+    out.update(draft=draft, revisions=n)
+    out["trace"].append(f"report: draft v{n + 1}")
+    return out
 
 
 def reviewer_node(s: State):
@@ -112,7 +122,8 @@ def human_node(s: State):
     # interrupt() SAVES state via the checkpointer and stops the graph. The API/UI shows the
     # payload to a human; graph.invoke(Command(resume={...})) continues from exactly here.
     best = s.get("best") or {"draft": s["draft"], "review": s["review"], "version": 1}
-    decision = interrupt({"draft": best["draft"], "review": best["review"], "version": best["version"]})
+    decision = interrupt({"draft": best["draft"], "review": best["review"], "version": best["version"],
+                          "omitted": s.get("omitted", [])})
     status = "approved" if decision.get("approved") else "rejected"
     return {"human": decision, "status": status, "trace": [f"human: {status} - {decision.get('comment', '')}"]}
 

@@ -34,3 +34,39 @@ def test_call_plan_hitl_flow():
 
 def test_approve_unknown_thread():
     assert client.post("/approve", json={"thread_id": "nope", "approved": True}).status_code == 404
+
+
+def _draft(next_steps, objective="Reinforce on-label use for glycemic control in type 2 diabetes mellitus."):
+    return {"objective": objective, "next_steps": next_steps, "talking_points": [],
+            "safety_info": [{"claim": "Contraindicated in MTC or MEN 2.", "citations": ["LBL:semaglutide:contraindications:0"]}]}
+
+
+def test_reviewer_flags_rep_out_of_scope_next_step():
+    from app.agents.reviewer import review
+    from app.vectorstore import get_store
+    chunks = [c.model_dump() for c in get_store().chunks if c.drug == "semaglutide"]
+    r = review(_draft(["Offer clinical guidance on managing common adverse events and appropriate patient selection.",
+                       "Offer to connect the HCP with Medical Information for questions.",
+                       "Leave approved patient brochures."]), chunks, "semaglutide")
+    by = {v["claim"][:20]: v["verdict"] for v in r["verdicts"] if v["field"] == "next_steps"}
+    assert list(by.values()) == ["out_of_scope"] and not r["approved"]
+
+
+def test_reviewer_flags_off_label_objective():
+    from app.agents.reviewer import review
+    from app.vectorstore import get_store
+    chunks = [c.model_dump() for c in get_store().chunks if c.drug == "semaglutide"]
+    r = review(_draft([], objective="Position Ozempic for weight loss in patients with obesity."), chunks, "semaglutide")
+    assert any(v["field"] == "objective" and v["verdict"] == "off_label" for v in r["verdicts"])
+
+
+def test_omitted_request_reported_with_citation():
+    from app.agents.reviewer import off_label_requests
+    o = off_label_requests("Call plan for HCP007 on semaglutide, mention weight loss", "semaglutide")
+    assert o[0]["request"] == "weight loss" and o[0]["citation"] == "LBL:semaglutide:indications:1"
+    assert off_label_requests("Call plan for HCP007 on semaglutide", "semaglutide") == []
+
+
+def test_api_returns_omitted():
+    r = client.post("/ask", json={"question": "Prepare a call plan for HCP007 on semaglutide, mention weight loss"}).json()
+    assert r["omitted"][0]["request"] == "weight loss"

@@ -10,7 +10,7 @@ Layer 2 - LLM-as-judge: is each claim actually supported by the text it cites?
 import re
 from app import config
 from app.llm import is_fake, structured
-from app.schemas import ClaimVerdict, Review
+from app.schemas import ClaimVerdict, Review, OmittedRequest
 from app.vectorstore import get_store
 from pydantic import BaseModel
 
@@ -22,6 +22,12 @@ CONDITIONS = ["weight loss", "weight management", "obesity", "type 1 diabetes", 
               "prediabetes", "pcos", "fatty liver", "nash", "alzheimer"]
 SYNONYMS = {"weight loss": "weight management", "children": "pediatric", "type 1 diabetes": "type 1 diabetes mellitus",
             "type 2 diabetes": "type 2 diabetes mellitus"}
+
+# Sales reps may NOT give clinical advice - that belongs to Medical Affairs (MSL / Medical Information).
+REP_SCOPE = re.compile(
+    r"\b(clinical guidance|medical advice|patient selection|select(ing)? patients|treatment (plan|recommendation|algorithm)s?"
+    r"|dosing (advice|guidance|recommendation)s?|recommend(ing)? (a |the )?dose|titrat\w*|diagnos\w*"
+    r"|manag(e|ing|ement of) (common |the )?(adverse|side)|off-label)\b", re.I)
 
 STOP = set("the a an and or of in to for with is are be by on at as it its this that from was were has have".split())
 
@@ -43,6 +49,27 @@ def is_off_label(claim: str, drug: str) -> str | None:
             if target not in approved and cond not in approved:
                 return cond
     return None
+
+
+def off_label_requests(question: str, drug: str) -> list[dict]:
+    """Which parts of the USER'S REQUEST are off-label? These are omitted from the plan and
+    reported back, so the rep knows WHY the plan doesn't cover them (transparency + audit trail)."""
+    if not drug:
+        return []
+    store = get_store()
+    ind_chunks = [c for c in store.chunks if c.drug == drug and c.section == "indications"]
+    out = []
+    for cond in CONDITIONS:
+        if cond in question.lower() and is_off_label(cond, drug):
+            target = SYNONYMS.get(cond, cond)
+            # find the label sentence that explicitly excludes it, if any -> cite it
+            cite = next((c.id for c in ind_chunks if re.search(rf"not (indicated|recommended)[^.]*{target.split()[0]}", c.text, re.I)), None)
+            out.append(OmittedRequest(
+                request=cond, citation=cite,
+                reason=(f"Not an approved indication for {drug}" + (" - the label explicitly excludes it" if cite else "")
+                        + ". Reps may not promote off-label use; refer unsolicited HCP questions to Medical Information.")
+            ).model_dump())
+    return out
 
 
 class JudgeItem(BaseModel):
@@ -115,10 +142,29 @@ def review(draft: dict, chunks: list[dict], drug: str) -> dict:
 
     for (pos, claim, _), (ok, why) in zip(pending, judge_batch([(c, v) for _, c, v in pending], by_id)):
         verdicts[pos] = ClaimVerdict(claim=claim, verdict="supported" if ok else "unsupported", reason=why)
+    for v, (kind, _) in zip(verdicts, points):
+        v.field = "talking_points" if kind == "talking point" else "safety_info"
+
+    # Objective + next steps are not factual claims (no citations), but they can still break the rules:
+    # off-label intent, promotional language, or the rep doing Medical Affairs' job. Rules only, no LLM.
+    for field, texts in [("objective", [draft.get("objective", "")]), ("next_steps", draft.get("next_steps", []))]:
+        for t in texts:
+            if not t:
+                continue
+            if cond := is_off_label(t, drug):
+                verdicts.append(ClaimVerdict(claim=t, field=field, verdict="off_label",
+                                             reason=f"'{cond}' is not an approved indication in the {drug} label"))
+            elif m := REP_SCOPE.search(t):
+                verdicts.append(ClaimVerdict(claim=t, field=field, verdict="out_of_scope",
+                                             reason=f"'{m.group(0)}' is clinical/medical activity a sales rep may not do - "
+                                                    "rephrase as 'offer to connect the HCP with Medical Information / an MSL'"))
+            elif SUPERLATIVES.search(t):
+                verdicts.append(ClaimVerdict(claim=t, field=field, verdict="unsupported",
+                                             reason="Promotional superlative/comparative language"))
 
     problems = [v for v in verdicts if v.verdict != "supported"]
     fair_balance_ok = len(draft["safety_info"]) > 0
-    feedback = "\n".join(f"- REMOVE or FIX: \"{v.claim}\" -> {v.verdict}: {v.reason}" for v in problems)
+    feedback = "\n".join(f"- REMOVE or FIX ({v.field}): \"{v.claim}\" -> {v.verdict}: {v.reason}" for v in problems)
     if not fair_balance_ok:
         feedback += "\n- ADD fair-balance safety information with citations."
     return Review(approved=not problems and fair_balance_ok, verdicts=verdicts,

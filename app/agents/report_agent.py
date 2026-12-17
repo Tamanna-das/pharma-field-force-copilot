@@ -18,6 +18,9 @@ STRICT RULES:
   "showed", "demonstrated" or "reduced" anything unless the evidence text states that result.
 - Do NOT add facts from your own knowledge. Stay close to the label wording; keep negations exact
   ("has not been studied" must stay "has not been studied").
+- Next steps are things a SALES REP may do (share approved materials, access/coverage resources, schedule
+  follow-up, offer to connect the HCP with Medical Information or an MSL). Never clinical guidance,
+  dosing advice, patient selection or management of adverse events - that is Medical Affairs' job.
 - Fewer, fully supported claims are better than many weak ones (4-6 talking points max).
 - Include fair-balance safety info (boxed warning / contraindications / key warnings) with citations.
 - Use the HCP data to tailor the objective (prescribing trend, specialty, past call notes).
@@ -30,7 +33,7 @@ EVIDENCE (id | source | section | text):
 
 DRUG: {drug}
 USER REQUEST: {question}
-{feedback}"""
+{excluded}{feedback}"""
 
 FEEDBACK_NOTE = """
 Keep every claim that was NOT flagged exactly as it was. Only remove or fix the flagged claims.
@@ -71,12 +74,15 @@ def fake_report(question, hcp, chunks, drug, feedback) -> CallPlan:
     )
 
 
-def report_agent(question: str, hcp: dict, chunks: list[dict], drug: str, feedback: str = "") -> dict:
+def report_agent(question: str, hcp: dict, chunks: list[dict], drug: str, feedback: str = "",
+                 omitted: list[dict] | None = None) -> dict:
     fb = f"\nREVIEWER FEEDBACK ON YOUR PREVIOUS DRAFT - FIX ALL OF IT:\n{feedback}{FEEDBACK_NOTE}" if feedback else ""
     if is_fake():
         plan = fake_report(question, hcp, chunks, drug, feedback)
     else:
         plan = structured(CallPlan).invoke(PROMPT.format(
             hcp=json.dumps(hcp, indent=1), evidence=format_evidence(chunks), drug=drug,
-            question=question, feedback=fb))
+            question=question, feedback=fb,
+            excluded="".join(f"EXCLUDED FROM THIS PLAN (off-label, do not mention as a benefit): {o['request']}\n"
+                             for o in omitted or [])))
     return plan.model_dump()
