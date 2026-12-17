@@ -1,0 +1,13 @@
+{
+  "brand": "Jardiance",
+  "sections": {
+    "indications_and_usage": "Empagliflozin is a sodium-glucose co-transporter 2 (SGLT2) inhibitor indicated to reduce the risk of cardiovascular death and hospitalization for heart failure in adults with heart failure; to reduce the risk of sustained decline in eGFR, end-stage kidney disease, cardiovascular death and hospitalization in adults with chronic kidney disease at risk of progression; to reduce the risk of cardiovascular death in adults with type 2 diabetes mellitus and established cardiovascular disease; and as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients aged 10 years and older with type 2 diabetes mellitus. Limitations of use: not recommended for use to improve glycemic control in patients with type 1 diabetes mellitus, because it may increase the risk of diabetic ketoacidosis. Not recommended for glycemic control in patients with an eGFR below 30 mL/min/1.73 m2.",
+    "dosage_and_administration": "The recommended dose is 10 mg orally once daily, taken in the morning, with or without food. For additional glycemic control the dose may be increased to 25 mg once daily. Assess renal function before initiating and as clinically indicated.",
+    "contraindications": "Hypersensitivity to empagliflozin or any of the excipients. Patients on dialysis.",
+    "warnings_and_cautions": "Ketoacidosis has been reported in patients with type 1 and type 2 diabetes; assess patients who present with signs and symptoms of metabolic acidosis. Volume depletion: assess and correct volume status before initiating in patients with impaired renal function, the elderly, or patients on loop diuretics. Urosepsis and pyelonephritis, necrotizing fasciitis of the perineum (Fournier's gangrene), genital mycotic infections, and hypoglycemia when used with insulin or insulin secretagogues have been reported.",
+    "adverse_reactions": "The most common adverse reactions (5% or greater incidence) were urinary tract infections and female genital mycotic infections."
+  },
+  "drug": "empagliflozin",
+  "set_id": null,
+  "note": "OFFLINE SAMPLE: short paraphrased summary for testing only. Run `python -m ingest.fetch_fda` to replace with the full official label text."
+}

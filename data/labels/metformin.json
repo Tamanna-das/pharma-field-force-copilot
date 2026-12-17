@@ -1,0 +1,12 @@
+{
+  "brand": "Glucophage",
+  "sections": {
+    "boxed_warning": "WARNING: LACTIC ACIDOSIS. Postmarketing cases of metformin-associated lactic acidosis have resulted in death, hypothermia, hypotension and resistant bradyarrhythmias. Risk factors include renal impairment, use of certain drugs, age 65 years or older, radiological studies with contrast, surgery, hypoxic states, excessive alcohol intake and hepatic impairment.",
+    "indications_and_usage": "Metformin hydrochloride is a biguanide indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus.",
+    "contraindications": "Severe renal impairment (eGFR below 30 mL/min/1.73 m2). Hypersensitivity to metformin. Acute or chronic metabolic acidosis, including diabetic ketoacidosis.",
+    "adverse_reactions": "The most common adverse reactions (5% or greater incidence) were diarrhea, nausea/vomiting, flatulence, asthenia, indigestion, abdominal discomfort and headache."
+  },
+  "drug": "metformin",
+  "set_id": null,
+  "note": "OFFLINE SAMPLE: short paraphrased summary for testing only. Run `python -m ingest.fetch_fda` to replace with the full official label text."
+}

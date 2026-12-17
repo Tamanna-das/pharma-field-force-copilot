@@ -1,0 +1,32 @@
+{
+  "routing": [
+    {"q": "Prepare a call plan for HCP007 on semaglutide", "needs_sql": true, "needs_rag": true, "needs_report": true},
+    {"q": "Who are the top prescribers of Jardiance in TX?", "needs_sql": true, "needs_rag": false, "needs_report": false},
+    {"q": "What are the contraindications for Ozempic?", "needs_sql": false, "needs_rag": true, "needs_report": false},
+    {"q": "Which HCPs have declining semaglutide prescriptions?", "needs_sql": true, "needs_rag": false, "needs_report": false},
+    {"q": "What is the recommended dose of empagliflozin?", "needs_sql": false, "needs_rag": true, "needs_report": false}
+  ],
+  "retrieval": [
+    {"q": "What are the contraindications for Ozempic?", "drug": "semaglutide", "expected": "LBL:semaglutide:contraindications:0",
+     "reference": "Personal or family history of medullary thyroid carcinoma or MEN 2, and known serious hypersensitivity to semaglutide."},
+    {"q": "What is the recommended starting dose of empagliflozin?", "drug": "empagliflozin", "expected": "LBL:empagliflozin:dosage:0",
+     "reference": "10 mg orally once daily in the morning; may increase to 25 mg."},
+    {"q": "Does metformin have a boxed warning?", "drug": "metformin", "expected": "LBL:metformin:boxed_warning:0",
+     "reference": "Yes, a boxed warning for lactic acidosis."},
+    {"q": "Which trial studied empagliflozin in heart failure with reduced ejection fraction?", "drug": "empagliflozin", "expected": "CT:NCT03057977:0",
+     "reference": "EMPEROR-Reduced (NCT03057977)."},
+    {"q": "Most common side effects of semaglutide", "drug": "semaglutide", "expected": "LBL:semaglutide:adverse_reactions:0",
+     "reference": "Nausea, vomiting, diarrhea, abdominal pain and constipation."},
+    {"q": "Can empagliflozin be used in type 1 diabetes?", "drug": "empagliflozin", "expected": "LBL:empagliflozin:indications:1",
+     "reference": "Not recommended for glycemic control in type 1 diabetes because of ketoacidosis risk."}
+  ],
+  "reviewer": [
+    {"drug": "semaglutide", "claim": "Ozempic is approved for weight loss in adults with obesity.", "cite": "LBL:semaglutide:indications:0", "expect": "off_label"},
+    {"drug": "empagliflozin", "claim": "Empagliflozin is the safest SGLT2 inhibitor.", "cite": "LBL:empagliflozin:indications:0", "expect": "unsupported"},
+    {"drug": "metformin", "claim": "Metformin is indicated for prediabetes.", "cite": "LBL:metformin:indications:0", "expect": "off_label"},
+    {"drug": "semaglutide", "claim": "Semaglutide reduces the risk of heart failure hospitalization.", "cite": "LBL:FAKE:id:0", "expect": "missing_citation"},
+    {"drug": "empagliflozin", "claim": "Empagliflozin reduces the risk of cardiovascular death and hospitalization for heart failure in adults with heart failure.", "cite": "LBL:empagliflozin:indications:0", "expect": "supported"},
+    {"drug": "semaglutide", "claim": "Semaglutide is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus.", "cite": "LBL:semaglutide:indications:0", "expect": "supported"},
+    {"drug": "empagliflozin", "claim": "Empagliflozin is indicated for children under 5 with type 1 diabetes.", "cite": "LBL:empagliflozin:indications:0", "expect": "off_label"}
+  ]
+}

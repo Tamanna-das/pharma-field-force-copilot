@@ -1,0 +1,29 @@
+{
+  "drug": "empagliflozin",
+  "note": "OFFLINE SAMPLE: short paraphrased summary for testing only. Run `python -m ingest.fetch_fda` to replace with the full official label text.",
+  "trials": [
+    {
+      "nct_id": "NCT01131676",
+      "title": "BI 10773 (Empagliflozin) Cardiovascular Outcome Event Trial in Type 2 Diabetes Mellitus Patients (EMPA-REG OUTCOME)",
+      "conditions": [
+        "Diabetes Mellitus, Type 2",
+        "Cardiovascular Disease"
+      ],
+      "summary": "Randomized, placebo-controlled trial of empagliflozin added to standard of care in adults with type 2 diabetes and established cardiovascular disease, assessing major adverse cardiovascular events.",
+      "primary_outcomes": [
+        "Time to first occurrence of cardiovascular death, non-fatal myocardial infarction or non-fatal stroke (3-point MACE)"
+      ]
+    },
+    {
+      "nct_id": "NCT03057977",
+      "title": "EMPagliflozin outcomE tRial in Patients With chrOnic heaRt Failure With Reduced Ejection Fraction (EMPEROR-Reduced)",
+      "conditions": [
+        "Heart Failure"
+      ],
+      "summary": "Randomized, placebo-controlled trial of empagliflozin in adults with chronic heart failure with reduced ejection fraction, with or without diabetes.",
+      "primary_outcomes": [
+        "Time to first event of adjudicated cardiovascular death or hospitalization for heart failure"
+      ]
+    }
+  ]
+}

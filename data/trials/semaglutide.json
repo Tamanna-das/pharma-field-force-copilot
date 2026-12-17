@@ -1,0 +1,29 @@
+{
+  "drug": "semaglutide",
+  "note": "OFFLINE SAMPLE: short paraphrased summary for testing only. Run `python -m ingest.fetch_fda` to replace with the full official label text.",
+  "trials": [
+    {
+      "nct_id": "NCT01720446",
+      "title": "Trial to Evaluate Cardiovascular and Other Long-term Outcomes With Semaglutide in Subjects With Type 2 Diabetes (SUSTAIN-6)",
+      "conditions": [
+        "Diabetes Mellitus, Type 2"
+      ],
+      "summary": "Randomized, placebo-controlled trial of once-weekly semaglutide in adults with type 2 diabetes at high cardiovascular risk.",
+      "primary_outcomes": [
+        "Time to first occurrence of a major adverse cardiovascular event (cardiovascular death, non-fatal myocardial infarction, or non-fatal stroke)"
+      ]
+    },
+    {
+      "nct_id": "NCT03819153",
+      "title": "A Research Study to See How Semaglutide Works Compared to Placebo in People With Type 2 Diabetes and Chronic Kidney Disease (FLOW)",
+      "conditions": [
+        "Diabetes Mellitus, Type 2",
+        "Chronic Kidney Disease"
+      ],
+      "summary": "Randomized, placebo-controlled trial of once-weekly semaglutide in adults with type 2 diabetes and chronic kidney disease, assessing kidney outcomes.",
+      "primary_outcomes": [
+        "Time to first occurrence of a composite kidney outcome: kidney failure, sustained eGFR decline of at least 50%, kidney death or cardiovascular death"
+      ]
+    }
+  ]
+}
