@@ -40,7 +40,7 @@ if __name__ == "__main__":
         flagged, bad = not ok, not c["supported"]
         tp += flagged and bad; fp += flagged and not bad; fn += bad and not flagged; tn += ok and not bad
         if flagged != bad:
-            missed[c["type"]] += bad
+            if bad: missed[c["type"]] += 1
             print(f"{'MISSED (false negative)' if bad else 'FALSE ALARM'} [{c['type']}]: {c['claim']}\n    judge said: {why}\n")
     scored = len(cases) - errors
     if errors:
