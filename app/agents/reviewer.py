@@ -111,7 +111,12 @@ def judge_batch(items: list[tuple[str, list[str]]], by_id: dict) -> list[tuple[b
     used = sorted({i for _, ids in items for i in ids})
     evidence = "\n".join(f"[{i}] {by_id[i]['text']}" for i in used)
     claims = "\n".join(f"{n} | {', '.join(ids)} | {c}" for n, (c, ids) in enumerate(items))
-    out = structured(JudgeBatch, config.JUDGE_MODEL).invoke(JUDGE.format(evidence=evidence, claims=claims))
+    try:
+        out = structured(JudgeBatch, config.JUDGE_MODEL).invoke(JUDGE.format(evidence=evidence, claims=claims))
+    except Exception as e:
+        # Judge unavailable (rate limit, bad output...) -> FAIL CLOSED: nothing is approved by default.
+        # The graph keeps running and a human sees why.
+        return [(False, f"judge unavailable ({type(e).__name__}) - needs manual review")] * len(items)
     got = {r.index: (r.supported, r.reason) for r in out.results}
     # if the judge skipped a claim, fail closed (treat as unsupported) - never fail open in pharma
     return [got.get(n, (False, "judge returned no verdict")) for n in range(len(items))]

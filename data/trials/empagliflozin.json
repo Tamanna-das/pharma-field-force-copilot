@@ -1,17 +1,15 @@
 {
   "drug": "empagliflozin",
-  "note": "OFFLINE SAMPLE: short paraphrased summary for testing only. Run `python -m ingest.fetch_fda` to replace with the full official label text.",
   "trials": [
     {
       "nct_id": "NCT01131676",
-      "title": "BI 10773 (Empagliflozin) Cardiovascular Outcome Event Trial in Type 2 Diabetes Mellitus Patients (EMPA-REG OUTCOME)",
+      "title": "BI 10773 (Empagliflozin) Cardiovascular Outcome Event Trial in Type 2 Diabetes Mellitus Patients (EMPA-REG OUTCOME).",
       "conditions": [
-        "Diabetes Mellitus, Type 2",
-        "Cardiovascular Disease"
+        "Diabetes Mellitus, Type 2"
       ],
-      "summary": "Randomized, placebo-controlled trial of empagliflozin added to standard of care in adults with type 2 diabetes and established cardiovascular disease, assessing major adverse cardiovascular events.",
+      "summary": "The aim of the present study is to investigate the safety of BI 10773 treatment in patients with Type 2 Diabetes Mellitus and high cardiovascular risk.",
       "primary_outcomes": [
-        "Time to first occurrence of cardiovascular death, non-fatal myocardial infarction or non-fatal stroke (3-point MACE)"
+        "Time to the First Occurrence of Any of the Following Adjudicated Components of the Primary Composite Endpoint (3-point MACE): CV Death (Including Fatal Stroke and Fatal MI), Non-fatal MI (Excluding Silent MI), and Non-fatal Stroke."
       ]
     },
     {
@@ -20,9 +18,45 @@
       "conditions": [
         "Heart Failure"
       ],
-      "summary": "Randomized, placebo-controlled trial of empagliflozin in adults with chronic heart failure with reduced ejection fraction, with or without diabetes.",
+      "summary": "The aim of the study is to investigate the safety and efficacy of empagliflozin versus placebo on top of guideline-directed medical therapy in patients with heart failure with reduced ejection fraction.",
       "primary_outcomes": [
-        "Time to first event of adjudicated cardiovascular death or hospitalization for heart failure"
+        "Time to the First Event of Adjudicated Cardiovascular (CV) Death or Adjudicated Hospitalisation for Heart Failure (HHF)"
+      ]
+    },
+    {
+      "nct_id": "NCT03753087",
+      "title": "Effects of Empagliflozin on Exercise Capacity and Left Ventricular Diastolic Function in Patients With Heart Failure With Preserved Ejection Fraction and Type-2 Diabetes Mellitus",
+      "conditions": [
+        "Heart Failure, Diastolic",
+        "Diabetes Mellitus, Type 2"
+      ],
+      "summary": "Patients enrolled into the study will be randomly allocated either to Empagliflozin group or control group. In the Empagliflozin group patients will be receiving standard care + Empagliflozin 10 mg o.d., in the control group patients will be receiving standard care without sodium glucose contransporter 2 (SGLT2) inhibitors.",
+      "primary_outcomes": [
+        "Change in 6-minute walking distance (6MWD)"
+      ]
+    },
+    {
+      "nct_id": "NCT05946148",
+      "title": "Novel Antidiabetic Medications and Their Effect on Liver Steatosis (NAMELS-18)",
+      "conditions": [
+        "Non-Alcoholic Fatty Liver Disease",
+        "Liver Steatosis"
+      ],
+      "summary": "The goal of this clinical study is to compare the therapeutic effect of Dulaglutide and Empagliflozin in patients with Diabetes Mellitus type 2 and Non-Alcoholic Fatty Liver Disease. The main question it aims to answer is: Is there a beneficial effect regarding liver steatosis in patients receiving either of these 2 medications and which is more effective? Patients will undergo shearwave elastography, magnetic resonance imaging, and ultrasound. Furthermore, calculation of the Fatty Liver Index (FLI), the Fibrosis-4 Index (FIB-4), as well as the Aspartate Aminotransferase to Platelet ratio Index (APRI) and the NAFLD Fibrosis Score (NFS) will be performed.\n\nResearchers will compare 3 groups:\n\nGroup 1 will receive oral Empagliflozin, as add-on to their previous treatment regimen, for 52 weeks.\n\nGroup 2 will receive subcutaneous Dulaglutide, as add-on to their previous treatment regimen, for 52 weeks.\n\nGroup 3 will receive other optimal antidiabetic treatment (apart from agents of the GLP1-ras or SGLT2-is families) for 52 weeks.",
+      "primary_outcomes": [
+        "Liver Fat Fraction reduction",
+        ">30% Liver Fat Fraction reduction"
+      ]
+    },
+    {
+      "nct_id": "NCT03113110",
+      "title": "Empagliflozin in Post-Transplantation Diabetes Mellitus",
+      "conditions": [
+        "Posttransplant Diabetes Mellitus"
+      ],
+      "summary": "RELEVANCE:\n\nUp to 50% of patients without previously known disorders of glucose metabolism develop posttransplantation diabetes mellitus (PTDM) after renal transplantation, which is associated with cardiovascular events. Although PTDM is triggered by immunosuppressive agents (calcineurin inhibitors, glucocorticoids), there is consensus against switching patients from potent tacrolimus to the less diabetogenic cyclosporin. Full-blown PTDM must therefore be treated aggressively. Empagliflozin inhibits sodium-glucose cotransporter 2 in the proximal tubule of the kidney and dramatically reduced cardiovascular risk in type 2 diabetics in a recent randomized trial. Especially in diabetics with impaired renal function, empagliflozin was safe, well tolerated, and effective against hyperglycemia and against high blood pressure. Data on SGLT2 inhibition after transplantation are completely lacking. Therefore, the potential antidiabetic of choice is currently withheld from the vulnerable PTDM population.\n\nMETHODS, STUDY DESIGN:\n\nProspective, single-center, non-inferiority study. Inclusion criteria: PTDM (antidiabetic therapy \u22656 months, based on prior 2-h BG \u2265200 mg/dL, fasting BG \u2265125 mg/dL (2 times) or HbA1c \u22656.5%); stable renal allograft function \\>6 months; eGFR \u226530 mL/min/1.73m2. Most important exclusion criteria: type 1 and 2 diabetes; insulin demand \\>40 IU/day; HbA1c \\>8.5%. After study inclusion, patients will record 4 weeks of 4-times daily BG measurements before undergoing an OGTT, lab work and urine analysis (including ketones, urinary culture). Empagliflozin (10 mg) will be started and insulin discontinued within 3 days. Patients will be asked to perform urinary dipstick tests at home (i.e. ketones), and to continue recording BG. Study visits at 2 and 4 weeks (second OGTT + lab work (as above)). If control over hyperglycemia is insufficient, insulin therapy will be added back, otherwise study patients remain on empagliflozin monotherapy for 1 year. Statistics will include the paired t-test.",
+      "primary_outcomes": [
+        "OGTT-derived 2-hour blood glucose level"
       ]
     }
   ]

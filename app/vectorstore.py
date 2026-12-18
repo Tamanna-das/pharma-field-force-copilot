@@ -117,11 +117,11 @@ class VectorStore:
         return cls(index, chunks, Embedder(meta["embeddings"]))   # must embed queries the same way!
 
     def search(self, query: str, k: int = config.TOP_K, drug: str | None = None,
-               sections: list[str] | None = None) -> list[Chunk]:
+               sections: list[str] | None = None, max_per_section: int | None = 2) -> list[Chunk]:
         q = self.embedder.embed([query])
-        # over-fetch, then metadata-filter (simple "pre-filter" alternative for small indexes)
-        scores, idx = self.index.search(q, min(len(self.chunks), k * 6))
-        out = []
+        # over-fetch, then metadata-filter. Small index -> scanning a few hundred hits is cheap.
+        scores, idx = self.index.search(q, min(len(self.chunks), max(k * 20, 300)))
+        out, per_section = [], {}
         for s, i in zip(scores[0], idx[0]):
             if i < 0:
                 continue
@@ -130,6 +130,12 @@ class VectorStore:
                 continue
             if sections and c.section not in sections:
                 continue
+            # Diversity cap: real labels have a HUGE clinical_studies section (50+ chunks) that would
+            # otherwise fill every slot. Max N chunks per section lets indications/warnings surface.
+            key = (c.drug, c.section)
+            if max_per_section and per_section.get(key, 0) >= max_per_section:
+                continue
+            per_section[key] = per_section.get(key, 0) + 1
             out.append(c.model_copy(update={"score": float(s)}))
             if len(out) == k:
                 break

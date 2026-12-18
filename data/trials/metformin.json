@@ -1,0 +1,38 @@
+{
+  "drug": "metformin",
+  "trials": [
+    {
+      "nct_id": "NCT01937598",
+      "title": "Antidiabetic Effects of Adding a DPP-4 Inhibitor to Pre-Existing Treatment With an Incretin Mimetic in Patients With T2D",
+      "conditions": [
+        "Type 2 Diabetes"
+      ],
+      "summary": "Objectives: To quantify differences in control of glycemia (primary objective) and the secretion of endogenous incretin hormones (secondary objective) comparing sitagliptin or placebo added to pre-existing therapy with liraglutide and metformin",
+      "primary_outcomes": [
+        "Incremental Area Under the Plasma Glucose (BG) Concentration-time Profile (AUC)"
+      ]
+    },
+    {
+      "nct_id": "NCT01438814",
+      "title": "Linagliptin in Combination With Metformin in Treatment Naive Patients With Type 2 Diabetes Mellitus and Insufficient Glycaemic Control",
+      "conditions": [
+        "Diabetes Mellitus, Type 2"
+      ],
+      "summary": "The aim of this study is to investigate the impact of the combination therapy of linagliptin and metformin at submaximal doses in reduction of Glycosylated haemoglobin (HbA1c) and metformin pre-specified gastro-intestinal (GI) side effects in treatment naive patients of with type 2 diabetes mellitus.",
+      "primary_outcomes": [
+        "Change From Baseline in Glycosylated Hemoglobin A1c (HbA1c) After 14 Weeks Treatment"
+      ]
+    },
+    {
+      "nct_id": "NCT01778244",
+      "title": "Metformin for Treatment of Antipsychotic-induced Dyslipidemia",
+      "conditions": [
+        "Dyslipidemia"
+      ],
+      "summary": "Almost all antipsychotics can induce dyslipidemia, but no treatment has been established. Metformin can improve lipid levels in obese patients. The investigators conducted a randomized, placebo-controlled study to test the efficacy of metformin for antipsychotic-induced dyslipidemia.",
+      "primary_outcomes": [
+        "low-density lipoprotein cholesterol"
+      ]
+    }
+  ]
+}

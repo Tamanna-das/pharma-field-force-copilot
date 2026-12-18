@@ -7,6 +7,8 @@ Three things we measure (each maps to one agent):
 Why golden sets: you can't improve what you don't measure; run this after every prompt/model change
 (regression testing for LLM apps).
 """
+import os
+os.environ["LLM_MODEL"] = os.environ["JUDGE_MODEL"] = "fake"   # offline eval: deterministic, free, no API calls
 import json
 from pathlib import Path
 from app.agents.planner import plan
@@ -32,9 +34,13 @@ def retrieval(k=3):
     store, hits, rr = get_store(), 0, 0.0
     for ex in G["retrieval"]:
         ids = [c.id for c in store.search(ex["q"], k=k, drug=ex["drug"])]
-        if ex["expected"] in ids:
+        # Match by PREFIX (drug + section, or trial id), not exact chunk number: chunk numbers
+        # change whenever the source text or chunk size changes; the right SECTION shouldn't.
+        exp = ex["expected"] if isinstance(ex["expected"], list) else [ex["expected"]]
+        ranks = [n for n, i in enumerate(ids) if any(i.startswith(e) for e in exp)]
+        if ranks:
             hits += 1
-            rr += 1 / (ids.index(ex["expected"]) + 1)      # reciprocal rank
+            rr += 1 / (ranks[0] + 1)                       # reciprocal rank
         else:
             print("  RETRIEVAL MISS:", ex["q"], ids)
     n = len(G["retrieval"])

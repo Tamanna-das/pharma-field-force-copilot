@@ -31,5 +31,17 @@ def chat(model: str | None = None):
 
 
 def structured(schema, model: str | None = None):
-    """LLM that must return an instance of `schema` (tool/function calling under the hood), with retry."""
-    return get_llm(model).with_structured_output(schema).with_retry(**RETRY)
+    """LLM that must return an instance of `schema`, with a fallback and retry.
+
+    Primary: JSON-schema mode (the provider constrains the output to the schema).
+    Fallback: tool/function calling. Some models (e.g. gpt-oss on Groq) sometimes answer in
+    plain text instead of calling the tool -> 400 'tool_use_failed'. Two methods = fewer failures.
+    """
+    llm = get_llm(model)
+    name = (model or config.LLM_MODEL).split(":")[0]
+    if name in ("groq", "openai"):
+        primary = llm.with_structured_output(schema, method="json_schema")
+        chain = primary.with_fallbacks([llm.with_structured_output(schema, method="function_calling")])
+    else:
+        chain = llm.with_structured_output(schema)
+    return chain.with_retry(**RETRY)

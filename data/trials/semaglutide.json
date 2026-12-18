@@ -1,28 +1,77 @@
 {
   "drug": "semaglutide",
-  "note": "OFFLINE SAMPLE: short paraphrased summary for testing only. Run `python -m ingest.fetch_fda` to replace with the full official label text.",
   "trials": [
     {
       "nct_id": "NCT01720446",
-      "title": "Trial to Evaluate Cardiovascular and Other Long-term Outcomes With Semaglutide in Subjects With Type 2 Diabetes (SUSTAIN-6)",
+      "title": "Trial to Evaluate Cardiovascular and Other Long-term Outcomes With Semaglutide in Subjects With Type 2 Diabetes",
       "conditions": [
+        "Diabetes",
         "Diabetes Mellitus, Type 2"
       ],
-      "summary": "Randomized, placebo-controlled trial of once-weekly semaglutide in adults with type 2 diabetes at high cardiovascular risk.",
+      "summary": "This trial is conducted globally. The aim of the trial is to evaluate cardiovascular and other long-term outcomes with semaglutide in subjects with type 2 diabetes. The trial is event-driven, i.e. the maximum trial duration (up to max. 148 weeks) will depend on the accrual of major adverse cardiovascular events (MACE) in this trial and the remaining research programme. The incidence of MACE will be monitored throughout the trial which will be terminated according to plan when pre-specified stopping criteria are met.",
       "primary_outcomes": [
-        "Time to first occurrence of a major adverse cardiovascular event (cardiovascular death, non-fatal myocardial infarction, or non-fatal stroke)"
+        "Time From Randomisation to First Occurrence of a MACE, Defined as Cardiovascular Death, Non-fatal Myocardial Infarction, or Non-fatal Stroke"
       ]
     },
     {
       "nct_id": "NCT03819153",
-      "title": "A Research Study to See How Semaglutide Works Compared to Placebo in People With Type 2 Diabetes and Chronic Kidney Disease (FLOW)",
+      "title": "A Research Study to See How Semaglutide Works Compared to Placebo in People With Type 2 Diabetes and Chronic Kidney Disease",
       "conditions": [
-        "Diabetes Mellitus, Type 2",
-        "Chronic Kidney Disease"
+        "Diabetes Mellitus, Type 2"
       ],
-      "summary": "Randomized, placebo-controlled trial of once-weekly semaglutide in adults with type 2 diabetes and chronic kidney disease, assessing kidney outcomes.",
+      "summary": "The researchers are doing this study to see if semaglutide can slow down the growth and worsening of chronic kidney disease in people with type 2 diabetes. Participants will get semaglutide (active medicine) or placebo ('dummy medicine'). This is known as participants' study medicine - which treatment participants get is decided by chance. Semaglutide is a medicine, doctors can prescribe in some countries for the treatment of type 2 diabetes. Participants will get the study medicine in a pen. Participants will use the pen to inject the medicine in a skin fold once a week. The study will close when there is enough information collected to show clear result of the study. The total time participants will be in this study is about 3 to 5 years, but it could be longer.",
       "primary_outcomes": [
-        "Time to first occurrence of a composite kidney outcome: kidney failure, sustained eGFR decline of at least 50%, kidney death or cardiovascular death"
+        "Number of Participants From Time of Randomization to First Occurrence of Onset of Persistent \u226550% Reduction in eGFR(CKD-EPI); Onset of Persistent eGFR(CKD-EPI) <15mL/Min/1.73m^2; Initiation of Chronic Renal Replacement Therapy; Renal Death; CV Death"
+      ]
+    },
+    {
+      "nct_id": "NCT06986993",
+      "title": "Impact of Semaglutide on Tobacco Use and Related Health Behaviors",
+      "conditions": [
+        "Tobacco Use"
+      ],
+      "summary": "This pilot randomized trial will assess the impact of 12 weeks of semaglutide administration (vs placebo) on changes in: (i) tobacco use and related factors (nicotine craving, withdrawal, motivation to quit, etc.) and (ii) biological biomarkers of health (e.g., epigenetics, glucose variability via continuous glucose monitoring \\[CGM\\], etc.) in adult smokers with obesity (n = 40). We will integrate molecular biology procedures (e.g., epigenetics) to maximize internal validity with real-world smartphone-based ecological momentary assessment (EMA) surveys to maximize external validity",
+      "primary_outcomes": [
+        "Cigarette smoking"
+      ]
+    },
+    {
+      "nct_id": "NCT04972721",
+      "title": "SELECT-LIFE: A Research Study Looking at Long-term Effects of Semaglutide in People Who Took Part in the SELECT Cardiovascular Outcomes Trial",
+      "conditions": [
+        "Overweight",
+        "Obesity"
+      ],
+      "summary": "Participants are being asked to participate in SELECT-LIFE study because participants take part in the SELECT trial.\n\nSELECT-LIFE study is a survey-based study that will start when the SELECT trial ends.\n\nSELECT-LIFE looks at the long-term effects of participants taking part in the SELECT trial including the trial medicine participants have been taking.\n\nWhen the SELECT trial ends, participants will no longer get the medicine participants got in the study, even if participants decide to take part in the SELECT-LIFE study.\n\nParticipants will not get any specific treatment or medicine as part of the SELECT-LIFE study, and participants will be treated as participants normally would by their own doctor.\n\nThe SELECT-LIFE study will last for up to 10 years after SELECT trial ends, and participants will be asked to fill in a questionnaire about their health every 6 months.",
+      "primary_outcomes": [
+        "Time to all-cause death",
+        "Time to first occurrence of a composite consisting of: All-cause death, non-fatal myocardial infarction and non-fatal stroke",
+        "Time to first occurrence of non-fatal myocardial infarction",
+        "Time to first occurrence of non-fatal stroke",
+        "Time to diagnosis of type 2 diabetes",
+        "Time to first occurrence of any type of cancer",
+        "Time to first occurrence of a composite of obesity related cancer defined by WHO",
+        "Time to first occurrence of knee replacement",
+        "Time to first occurrence of bariatric surgery",
+        "Time to first occurrence of anti-obesity medical treatment",
+        "Time to first occurrence of use of continuous positive airways pressure (CPAP) device",
+        "Total number of myocardial infarctions",
+        "Total number of strokes",
+        "Change in body weight from V-EOT (is the end of treatment visit in SELECT) to biannual assessments, (year 1-10)",
+        "Change in Patient reported quality of life questionnaire (EQ-5D-5L) from V-EOT (is the end of treatment visit in SELECT) to biannual assessments, (year 1-10)",
+        "Total Days of hospitalisation from P-FU (is the end of trial visit in SELECT) to biannual assessments, (year 1-10)"
+      ]
+    },
+    {
+      "nct_id": "NCT02231684",
+      "title": "Investigating the Pharmacokinetics of Subcutaneous Injections With 1 mg/mL, 3 mg/mL, and 10 mg/mL Semaglutide Strengths and the Absolute Bioavailability of Semaglutide",
+      "conditions": [
+        "Diabetes",
+        "Healthy"
+      ],
+      "summary": "This trial is conducted in Europe. The aim of this trial is to investigate the pharmacokinetics (the exposure of the trial drug in the body) of subcutaneous injections of three different strengths of semaglutide and the absolute bioavailability of semaglutide.",
+      "primary_outcomes": [
+        "Area under the semaglutide plasma concentration curve"
       ]
     }
   ]
