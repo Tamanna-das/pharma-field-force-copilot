@@ -20,7 +20,11 @@ STRICT RULES:
   ("has not been studied" must stay "has not been studied").
 - Next steps are things a SALES REP may do (share approved materials, access/coverage resources, schedule
   follow-up, offer to connect the HCP with Medical Information or an MSL). Never clinical guidance,
-  dosing advice, patient selection or management of adverse events - that is Medical Affairs' job.
+  dosing advice, "optimal dosing", patient selection or management of adverse events - that is Medical Affairs' job.
+- If any next step involves side effects, tolerability or patient experiences, ALSO add the next step:
+  "Report any adverse event you hear about to Drug Safety per company SOP (typically within 24 hours)."
+- Keep every population qualifier from the label exactly (e.g. "adults with type 2 diabetes mellitus and
+  established cardiovascular disease") - never shorten it to a broader group.
 - Fewer, fully supported claims are better than many weak ones (4-6 talking points max).
 - Include fair-balance safety info (boxed warning / contraindications / key warnings) with citations.
 - Use the HCP data to tailor the objective (prescribing trend, specialty, past call notes).

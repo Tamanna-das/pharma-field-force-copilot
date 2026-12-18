@@ -41,7 +41,7 @@ if res:
             st.write(d["hcp_summary"])
             st.markdown(f"**Objective:** {d['objective']}")
             verdict = {v["claim"]: v for v in (res.get("review") or {}).get("verdicts", [])}
-            icon = {"supported": "✅", "unsupported": "❌", "off_label": "🚫", "missing_citation": "⚠️", "out_of_scope": "🛑"}
+            icon = {"supported": "✅", "unsupported": "❌", "off_label": "🚫", "missing_citation": "⚠️", "out_of_scope": "🛑", "needs_pv_statement": "📋"}
             for title, items in [("Talking points", d["talking_points"]), ("Safety / fair balance", d["safety_info"])]:
                 st.markdown(f"**{title}**")
                 for tp in items:
@@ -55,6 +55,9 @@ if res:
                 st.markdown(f"{icon.get(v.get('verdict'), '✅')} {ns}")
                 if v:
                     st.caption(v["reason"])
+            for v in (res.get("review") or {}).get("verdicts", []):
+                if v["verdict"] == "needs_pv_statement":
+                    st.warning(f"📋 {v['reason']}")
             for o in res.get("omitted") or []:
                 st.warning(f"Left out: **{o['request']}**: {o['reason']}" + (f" `{o['citation']}`" if o.get("citation") else ""))
             r = res.get("review") or {}

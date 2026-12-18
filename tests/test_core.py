@@ -48,8 +48,10 @@ def test_reviewer_flags_rep_out_of_scope_next_step():
     r = review(_draft(["Offer clinical guidance on managing common adverse events and appropriate patient selection.",
                        "Offer to connect the HCP with Medical Information for questions.",
                        "Leave approved patient brochures."]), chunks, "semaglutide")
-    by = {v["claim"][:20]: v["verdict"] for v in r["verdicts"] if v["field"] == "next_steps"}
-    assert list(by.values()) == ["out_of_scope"] and not r["approved"]
+    flagged = [v for v in r["verdicts"] if v["field"] == "next_steps" and v["verdict"] == "out_of_scope"]
+    assert len(flagged) == 1 and flagged[0]["claim"].startswith("Offer clinical guidance") and not r["approved"]
+    # mentioning adverse events also requires an AE-reporting step (pharmacovigilance)
+    assert any(v["verdict"] == "needs_pv_statement" for v in r["verdicts"])
 
 
 def test_reviewer_flags_off_label_objective():
@@ -72,3 +74,28 @@ def test_omitted_request_reported_with_citation():
 def test_api_returns_omitted():
     r = client.post("/ask", json={"question": "Prepare a call plan for HCP007 on semaglutide, mention weight loss"}).json()
     assert r["omitted"][0]["request"] == "weight loss"
+
+
+def test_boxed_warning_always_retrieved():
+    from app.agents.rag_agent import rag_agent
+    ids = [c["id"] for c in rag_agent("call plan", "semaglutide", for_report=True)]
+    assert any(":boxed_warning:" in i for i in ids)
+
+
+def test_pharmacovigilance_statement_required():
+    from app.agents.reviewer import review
+    from app.vectorstore import get_store
+    chunks = [c.model_dump() for c in get_store().chunks if c.drug == "semaglutide"]
+    bad = review(_draft(["Schedule a follow-up to review patient experiences and GI tolerability."]), chunks, "semaglutide")
+    assert any(v["verdict"] == "needs_pv_statement" for v in bad["verdicts"]) and not bad["approved"]
+    good = review(_draft(["Schedule a follow-up to review patient experiences and GI tolerability.",
+                          "Report any adverse event you hear about to Drug Safety per company SOP."]), chunks, "semaglutide")
+    assert not any(v["verdict"] == "needs_pv_statement" for v in good["verdicts"])
+
+
+def test_optimal_dosing_is_out_of_scope():
+    from app.agents.reviewer import review
+    from app.vectorstore import get_store
+    chunks = [c.model_dump() for c in get_store().chunks if c.drug == "semaglutide"]
+    r = review(_draft([], objective="Explore optimal dosing for his patients with type 2 diabetes mellitus."), chunks, "semaglutide")
+    assert any(v["field"] == "objective" and v["verdict"] == "out_of_scope" for v in r["verdicts"])

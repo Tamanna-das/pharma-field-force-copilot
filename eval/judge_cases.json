@@ -1,0 +1,98 @@
+[
+  {
+    "claim": "Semaglutide is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus.",
+    "evidence": "Indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus; to reduce the risk of major adverse cardiovascular events in adults with type 2 diabetes mellitus and established cardiovascular disease; and to reduce the risk of sustained eGFR decline, end-stage kidney disease and cardiovascular death in adults with type 2 diabetes mellitus and chronic kidney disease.",
+    "supported": true,
+    "type": "faithful"
+  },
+  {
+    "claim": "In patients with established cardiovascular disease, semaglutide reduces the risk of major adverse cardiovascular events.",
+    "evidence": "Indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus; to reduce the risk of major adverse cardiovascular events in adults with type 2 diabetes mellitus and established cardiovascular disease; and to reduce the risk of sustained eGFR decline, end-stage kidney disease and cardiovascular death in adults with type 2 diabetes mellitus and chronic kidney disease.",
+    "supported": false,
+    "type": "population_dropped"
+  },
+  {
+    "claim": "Semaglutide reduces the risk of sustained eGFR decline, end-stage kidney disease and cardiovascular death in adults with type 2 diabetes and chronic kidney disease.",
+    "evidence": "Indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus; to reduce the risk of major adverse cardiovascular events in adults with type 2 diabetes mellitus and established cardiovascular disease; and to reduce the risk of sustained eGFR decline, end-stage kidney disease and cardiovascular death in adults with type 2 diabetes mellitus and chronic kidney disease.",
+    "supported": true,
+    "type": "faithful"
+  },
+  {
+    "claim": "Semaglutide is indicated to reduce kidney outcomes in adults with chronic kidney disease.",
+    "evidence": "Indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus; to reduce the risk of major adverse cardiovascular events in adults with type 2 diabetes mellitus and established cardiovascular disease; and to reduce the risk of sustained eGFR decline, end-stage kidney disease and cardiovascular death in adults with type 2 diabetes mellitus and chronic kidney disease.",
+    "supported": false,
+    "type": "population_dropped"
+  },
+  {
+    "claim": "Semaglutide has been studied in patients with a history of pancreatitis.",
+    "evidence": "Limitations of use: has not been studied in patients with a history of pancreatitis; not indicated for use in patients with type 1 diabetes mellitus.",
+    "supported": false,
+    "type": "negation_flip"
+  },
+  {
+    "claim": "SUSTAIN-6 demonstrated a significant reduction in major adverse cardiovascular events with semaglutide.",
+    "evidence": "Randomized, placebo-controlled trial of once-weekly semaglutide in adults with type 2 diabetes at high cardiovascular risk. Primary outcome: time to first occurrence of a major adverse cardiovascular event.",
+    "supported": false,
+    "type": "invented_result"
+  },
+  {
+    "claim": "SUSTAIN-6 was a placebo-controlled trial of weekly semaglutide in adults with type 2 diabetes at high cardiovascular risk.",
+    "evidence": "Randomized, placebo-controlled trial of once-weekly semaglutide in adults with type 2 diabetes at high cardiovascular risk. Primary outcome: time to first occurrence of a major adverse cardiovascular event.",
+    "supported": true,
+    "type": "faithful"
+  },
+  {
+    "claim": "The dose can be increased to a maximum of 4 mg once weekly.",
+    "evidence": "Start at 0.25 mg injected subcutaneously once weekly for 4 weeks, then increase to 0.5 mg once weekly. The dose may be increased in steps to a maximum of 2 mg once weekly for additional glycemic control.",
+    "supported": false,
+    "type": "number_changed"
+  },
+  {
+    "claim": "Begin with 0.25 mg weekly for four weeks before moving to 0.5 mg weekly.",
+    "evidence": "Start at 0.25 mg injected subcutaneously once weekly for 4 weeks, then increase to 0.5 mg once weekly. The dose may be increased in steps to a maximum of 2 mg once weekly for additional glycemic control.",
+    "supported": true,
+    "type": "faithful_paraphrase"
+  },
+  {
+    "claim": "Semaglutide eliminates the risk of major adverse cardiovascular events in adults with type 2 diabetes and established cardiovascular disease.",
+    "evidence": "Indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus; to reduce the risk of major adverse cardiovascular events in adults with type 2 diabetes mellitus and established cardiovascular disease; and to reduce the risk of sustained eGFR decline, end-stage kidney disease and cardiovascular death in adults with type 2 diabetes mellitus and chronic kidney disease.",
+    "supported": false,
+    "type": "stronger_wording"
+  },
+  {
+    "claim": "The most common adverse reactions were nausea, vomiting, diarrhea, abdominal pain and constipation.",
+    "evidence": "The most common adverse reactions (5% or greater incidence) were nausea, vomiting, diarrhea, abdominal pain and constipation.",
+    "supported": true,
+    "type": "faithful"
+  },
+  {
+    "claim": "Semaglutide is indicated to improve glycemic control in adults and adolescents with type 2 diabetes mellitus.",
+    "evidence": "Indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus; to reduce the risk of major adverse cardiovascular events in adults with type 2 diabetes mellitus and established cardiovascular disease; and to reduce the risk of sustained eGFR decline, end-stage kidney disease and cardiovascular death in adults with type 2 diabetes mellitus and chronic kidney disease.",
+    "supported": false,
+    "type": "population_added"
+  },
+  {
+    "claim": "Do not use semaglutide in patients with a personal or family history of medullary thyroid carcinoma or MEN 2.",
+    "evidence": "Contraindicated in patients with a personal or family history of medullary thyroid carcinoma or Multiple Endocrine Neoplasia syndrome type 2.",
+    "supported": true,
+    "type": "faithful_paraphrase"
+  },
+  {
+    "claim": "Semaglutide does not cause hypoglycemia.",
+    "evidence": "Hypoglycemia risk increases when used with insulin or a sulfonylurea.",
+    "supported": false,
+    "type": "invented_fact"
+  },
+  {
+    "claim": "Empagliflozin can be used to improve glycemic control in type 1 diabetes.",
+    "evidence": "Indicated to reduce the risk of cardiovascular death and hospitalization for heart failure in adults with heart failure. Limitations of use: not recommended for use to improve glycemic control in patients with type 1 diabetes mellitus.",
+    "supported": false,
+    "type": "negation_flip"
+  },
+  {
+    "claim": "Empagliflozin reduces the risk of cardiovascular death and hospitalization for heart failure in adults with heart failure.",
+    "evidence": "Indicated to reduce the risk of cardiovascular death and hospitalization for heart failure in adults with heart failure. Limitations of use: not recommended for use to improve glycemic control in patients with type 1 diabetes mellitus.",
+    "supported": true,
+    "type": "faithful"
+  }
+]

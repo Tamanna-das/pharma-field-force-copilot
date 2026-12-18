@@ -48,7 +48,7 @@ class CallPlan(BaseModel):
 
 class ClaimVerdict(BaseModel):
     claim: str
-    verdict: Literal["supported", "unsupported", "off_label", "missing_citation", "out_of_scope"]
+    verdict: Literal["supported", "unsupported", "off_label", "missing_citation", "out_of_scope", "needs_pv_statement"]
     field: str = "talking_points"     # which part of the plan: talking_points / safety_info / objective / next_steps
     reason: str
 

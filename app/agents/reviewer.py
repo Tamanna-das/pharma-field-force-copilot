@@ -27,7 +27,13 @@ SYNONYMS = {"weight loss": "weight management", "children": "pediatric", "type 1
 REP_SCOPE = re.compile(
     r"\b(clinical guidance|medical advice|patient selection|select(ing)? patients|treatment (plan|recommendation|algorithm)s?"
     r"|dosing (advice|guidance|recommendation)s?|recommend(ing)? (a |the )?dose|titrat\w*|diagnos\w*"
-    r"|manag(e|ing|ement of) (common |the )?(adverse|side)|off-label)\b", re.I)
+    r"|manag(e|ing|ement of) (common |the )?(adverse|side)|optimal dos\w*|individuali[sz]ed dos\w*|off-label)\b", re.I)
+
+# Pharmacovigilance: if a rep may HEAR about side effects, they must report them to Drug Safety
+# (companies typically require this within 24 hours). A plan that sends the rep to collect patient
+# experiences must also say how adverse events are reported.
+PV_TRIGGER = re.compile(r"\b(patient experiences?|side[- ]effects?|adverse (events?|reactions?)|tolerability|how patients are doing)\b", re.I)
+PV_STATEMENT = re.compile(r"\breport\w*\b.*\b(adverse event|drug safety|pharmacovigilance)", re.I)
 
 STOP = set("the a an and or of in to for with is are be by on at as it its this that from was were has have".split())
 
@@ -84,8 +90,27 @@ class JudgeBatch(BaseModel):
 
 JUDGE = """You are a strict medical-legal reviewer. For EACH numbered claim, decide if the evidence
 chunks it cites fully support it. "Supported" = every factual element is stated in the cited evidence.
-Paraphrase and shortening are fine. Added facts, trial RESULTS not in the text, changed populations,
-flipped negations or stronger wording are NOT supported. Give a short reason for each.
+
+NOT supported (check each one explicitly):
+1. POPULATION changed - a qualifier from the evidence is dropped, widened or swapped
+   (adults, type 2 diabetes, established cardiovascular disease, chronic kidney disease, age limits).
+2. Trial RESULTS not stated in the text (a trial record that lists design/outcomes measured is not a result).
+3. Negation flipped ("has not been studied" -> "has been studied").
+4. Numbers, doses or durations changed or invented.
+5. Stronger wording ("reduces the risk" -> "prevents" / "eliminates"; "may" -> "will").
+6. Any fact not in the cited evidence, even if true in reality.
+Paraphrase and shortening are fine ONLY if none of the above happens.
+
+Worked examples:
+- Evidence: "indicated to reduce the risk of major adverse cardiovascular events in adults with type 2
+  diabetes mellitus and established cardiovascular disease"
+  Claim: "reduces the risk of major adverse cardiovascular events in patients with established cardiovascular disease"
+  -> NOT supported: dropped "adults with type 2 diabetes mellitus" (population widened).
+- Evidence: "Has not been studied in patients with a history of pancreatitis"
+  Claim: "has been studied in patients with a history of pancreatitis" -> NOT supported: negation flipped.
+- Evidence: "start at 0.25 mg once weekly for 4 weeks, then increase to 0.5 mg once weekly"
+  Claim: "begin with 0.25 mg weekly for four weeks before moving to 0.5 mg weekly" -> supported (faithful paraphrase).
+Give a short reason for each claim, naming the rule number if not supported.
 
 EVIDENCE CHUNKS:
 {evidence}
@@ -162,10 +187,18 @@ def review(draft: dict, chunks: list[dict], drug: str) -> dict:
             elif m := REP_SCOPE.search(t):
                 verdicts.append(ClaimVerdict(claim=t, field=field, verdict="out_of_scope",
                                              reason=f"'{m.group(0)}' is clinical/medical activity a sales rep may not do - "
-                                                    "rephrase as 'offer to connect the HCP with Medical Information / an MSL'"))
+                                                    "rephrase as 'offer to connect the HCP with Medical Information / an MSL' "
+                                                    "(for dosing: 'review dosing per the Prescribing Information')"))
             elif SUPERLATIVES.search(t):
                 verdicts.append(ClaimVerdict(claim=t, field=field, verdict="unsupported",
                                              reason="Promotional superlative/comparative language"))
+
+    steps = draft.get("next_steps", [])
+    if any(PV_TRIGGER.search(t) for t in steps) and not any(PV_STATEMENT.search(t) for t in steps):
+        verdicts.append(ClaimVerdict(claim="(missing next step)", field="next_steps", verdict="needs_pv_statement",
+                                     reason="A next step involves hearing about side effects/patient experiences, but the plan "
+                                            "has no adverse-event reporting step. Add: 'Report any adverse event you hear about "
+                                            "to Drug Safety per company SOP (typically within 24 hours).'"))
 
     problems = [v for v in verdicts if v.verdict != "supported"]
     fair_balance_ok = len(draft["safety_info"]) > 0
