@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tamanna Das. All rights reserved. See LICENSE.
 """Offline evaluation - no LLM needed for the metrics themselves.   Run: python -m eval.run_eval
 
 Three things we measure (each maps to one agent):

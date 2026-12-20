@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tamanna Das. All rights reserved. See LICENSE.
 """FastAPI backend. Run: uvicorn app.api:app --reload   -> docs at http://localhost:8000/docs
 
 Why a separate API (not just Streamlit): the UI, a CRM plugin or a mobile app can all call

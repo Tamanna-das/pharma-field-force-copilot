@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tamanna Das. All rights reserved. See LICENSE.
 """RAGAS evaluation of the RAG answers (needs a real LLM: set LLM_MODEL + API key).
 Run: python -m eval.ragas_eval
 

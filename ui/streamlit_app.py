@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tamanna Das. All rights reserved. See LICENSE.
 """Streamlit UI (talks to FastAPI).  Run: streamlit run ui/streamlit_app.py"""
 import os
 import requests

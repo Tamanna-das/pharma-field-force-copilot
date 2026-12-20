@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tamanna Das. All rights reserved. See LICENSE.
 """Pydantic models = the contracts between agents.
 
 Why: LLMs return free text; forcing them into a schema (with_structured_output) gives

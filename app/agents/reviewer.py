@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tamanna Das. All rights reserved. See LICENSE.
 """Mini MLR reviewer (Medical-Legal-Regulatory) = guardrail + LLM-as-judge.
 
 Layer 1 - deterministic rules (cheap, 100% reliable, explainable):

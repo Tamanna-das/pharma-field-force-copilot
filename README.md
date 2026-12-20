@@ -1,5 +1,10 @@
 # 💊 Pharma Field-Force Copilot
 
+[![Author: Tamanna Das](https://img.shields.io/badge/author-Tamanna%20Das-blueviolet)](https://github.com/Tamanna-das)
+[![License: All rights reserved](https://img.shields.io/badge/license-All%20rights%20reserved-red)](LICENSE)
+
+> © 2026 **Tamanna Das**. All rights reserved. Original work. You may view and run it to evaluate the author's work; copying, reuse or presenting it as your own is not permitted without written permission. See [LICENSE](LICENSE).
+
 **A multi-agent GenAI assistant that drafts HCP call plans for pharma sales reps, cites the FDA label for every claim, and runs its own medical-legal (MLR) review before a human approves the plan.**
 
 `LangGraph` · `RAG (FAISS)` · `Text-to-SQL` · `LLM-as-judge` · `Human-in-the-loop` · `FastAPI` · `Streamlit` · `Groq (gpt-oss)` · `RAGAS`
@@ -67,6 +72,8 @@ All numbers come from runs of this repository. Data: **real openFDA labels** for
 
 ## Quick start
 
+*Running the code locally to evaluate it is permitted; copying or reusing it is not (see [LICENSE](LICENSE)).*
+
 ```bash
 git clone https://github.com/Tamanna-das/pharma-field-force-copilot.git
 cd pharma-field-force-copilot
@@ -118,6 +125,7 @@ ui/         streamlit_app.py
 tests/      15 pytest tests (conftest.py forces fake LLM mode)
 docs/       screenshots
 GUIDE.md    step-by-step build guide, problems and fixes log, version history
+LICENSE     all rights reserved
 ```
 
 ## Limitations (honest)
@@ -129,3 +137,7 @@ GUIDE.md    step-by-step build guide, problems and fixes log, version history
 - A `Dockerfile` and `docker-compose.yml` are included but **haven't been tested**.
 
 > **Disclaimer:** an educational portfolio project. Not medical advice and not for use in real promotional review.
+
+---
+
+**© 2026 Tamanna Das. All rights reserved.** Designed, built, debugged and evaluated by Tamanna Das ([@Tamanna-das](https://github.com/Tamanna-das)). Reuse, redistribution or presentation of this project or any part of it as someone else's work is not permitted. See [LICENSE](LICENSE).

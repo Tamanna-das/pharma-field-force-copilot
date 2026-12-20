@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tamanna Das. All rights reserved. See LICENSE.
 """Build the FAISS index from data/labels + data/trials.   Run: python -m ingest.build_index"""
 from app.vectorstore import VectorStore
 

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tamanna Das. All rights reserved. See LICENSE.
 """Judge calibration: measure the LLM-as-judge against HAND-LABELLED claims (needs a real LLM).
 Run: python -m eval.judge_calibration
 

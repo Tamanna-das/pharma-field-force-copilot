@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tamanna Das. All rights reserved. See LICENSE.
 """Embeddings + FAISS index, written by hand (no framework magic) so you can explain every line.
 
 RAG pipeline: documents -> chunks -> embedding vectors -> FAISS index.

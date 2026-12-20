@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tamanna Das. All rights reserved. See LICENSE.
 """LangGraph orchestration: the multi-agent workflow as a state machine.
 
           planner

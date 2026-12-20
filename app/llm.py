@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tamanna Das. All rights reserved. See LICENSE.
 """One function to get a chat model, whatever the provider.
 
 Why init_chat_model: provider-agnostic - switch OpenAI -> Groq -> Gemini by changing one

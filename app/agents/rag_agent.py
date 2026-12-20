@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tamanna Das. All rights reserved. See LICENSE.
 """RAG agent: retrieve label + trial evidence for the question.
 
 Two retrieval modes:

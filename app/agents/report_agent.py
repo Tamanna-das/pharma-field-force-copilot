@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tamanna Das. All rights reserved. See LICENSE.
 """Report agent: drafts the HCP call plan, every claim tied to a chunk id.
 
 Hallucination control here:

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tamanna Das. All rights reserved. See LICENSE.
 """Planner / router: decides WHICH agents run. It does not answer the question itself.
 
 Why a planner: each specialist has a narrow job + narrow prompt -> fewer hallucinations,

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tamanna Das. All rights reserved. See LICENSE.
 """Central settings. Every module reads config from here, never from os.environ directly.
 
 Why: one place to change models/paths; easy to override in Docker via env vars.

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tamanna Das. All rights reserved. See LICENSE.
 """SQL agent: natural language -> safe SQL -> rows.
 
 Guardrails (say these in interviews!):

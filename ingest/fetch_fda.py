@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tamanna Das. All rights reserved. See LICENSE.
 """Download real public data: FDA drug labels (openFDA) + trial records (ClinicalTrials.gov v2 API).
 
 Why these sources: both are free, public, no key needed - and they are exactly what medical

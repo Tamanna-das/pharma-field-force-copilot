@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tamanna Das. All rights reserved. See LICENSE.
 """Quick terminal demo:  python run_cli.py "Prepare a call plan for HCP007 on semaglutide, mention weight loss" """
 import sys
 import json

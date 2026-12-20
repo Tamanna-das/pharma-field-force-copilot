@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tamanna Das. All rights reserved. See LICENSE.
 """Create a synthetic prescriber (HCP) database in SQLite.
 
 Why synthetic: real prescriber data (IQVIA/Symphony) is licensed. Synthetic data with a

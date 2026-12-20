@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Tamanna Das. All rights reserved. See LICENSE.
 """pytest -q   (runs in fake mode, no API key)"""
 import pytest
 from fastapi.testclient import TestClient
